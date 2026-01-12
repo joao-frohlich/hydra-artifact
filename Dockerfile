@@ -21,7 +21,8 @@ RUN apt-get install -y build-essential \
                        cmake \
                        make \
                        libz-dev \
-                       libzstd-dev
+                       libzstd-dev \
+                       bc
 
 RUN mkdir -p /usr/local/lib/cmake
 RUN ln -s /usr/lib/llvm-18/ /usr/local/lib/llvm
