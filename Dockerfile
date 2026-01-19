@@ -22,7 +22,11 @@ RUN apt-get install -y build-essential \
                        make \
                        libz-dev \
                        libzstd-dev \
-                       bc
+                       bc \
+                       python3-tabulate \
+                       python3-pil \
+                       python3-matplotlib \
+                       python3-numpy
 
 RUN mkdir -p /usr/local/lib/cmake
 RUN ln -s /usr/lib/llvm-18/ /usr/local/lib/llvm
@@ -52,15 +56,11 @@ RUN cmake -G "Unix Makefiles" -S . -B build
 RUN cmake --build build
 # RUN rm -rf Experiments/Ground_Truth/JSON_Files
 
+WORKDIR /root/hydra
 RUN echo "export BASE_DIR=\"/root/hydra\"\nexport NISSE_SOURCE_DIR=\"/root/Nisse\"" > .env
-# ENV BASE_DIR="/root/hydra"
-# ENV NISSE_SOURCE_DIR="/root/Nisse"
-# COPY nisse_all.sh /root/hydra/Experiments/Ground_Truth/Scripts/nisse_all.sh
-# COPY config.sh /root/hydra/Benchmark_Scripts/config.sh
-# RUN chmod +x Experiments/Ground_Truth/Scripts/run.sh
-# RUN bash "Experiments/Ground_Truth/Scripts/run.sh" --exp-name="Flags/o0" --opt-flag="disable-O0-optnone" --passes=""
-RUN bash "run_experiments.sh"
 
 ############################################ SET WORKDIR ###########################################
-WORKDIR /root/hydra
-ENTRYPOINT ["/bin/bash"]
+
+############################################ ENTRYPOINT ###########################################
+ENTRYPOINT ["/bin/bash", "run_experiments.sh"]
+CMD []
