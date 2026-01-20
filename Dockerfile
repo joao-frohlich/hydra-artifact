@@ -49,15 +49,15 @@ RUN cmake -DLLVM_INSTALL_DIR=/usr/local -G "Unix Makefiles" -S . -B build
 RUN cmake --build build
 
 ########################################### COPY ARTIFACT ###########################################
-RUN cd $HOME && git clone --depth 1 https://github.com/lac-dcc/hydra.git
-WORKDIR /root/hydra
+RUN cd $HOME && git clone --depth 1 https://github.com/lac-dcc/hydra.git /app
+WORKDIR /app
 RUN mkdir -p build
 RUN cmake -G "Unix Makefiles" -S . -B build
 RUN cmake --build build
 # RUN rm -rf Experiments/Ground_Truth/JSON_Files
 
-WORKDIR /root/hydra
-RUN echo "export BASE_DIR=\"/root/hydra\"\nexport NISSE_SOURCE_DIR=\"/root/Nisse\"" > .env
+WORKDIR /app
+RUN echo "export BASE_DIR=\"/app\"\nexport NISSE_SOURCE_DIR=\"/root/Nisse\"" > .env
 
 ############################################ SET WORKDIR ###########################################
 
