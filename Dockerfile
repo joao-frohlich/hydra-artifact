@@ -62,5 +62,17 @@ RUN echo "export BASE_DIR=\"/app\"\nexport NISSE_SOURCE_DIR=\"/root/Nisse\"" > .
 ############################################ SET WORKDIR ###########################################
 
 ############################################ ENTRYPOINT ###########################################
-ENTRYPOINT ["/bin/bash", "run_experiments.sh"]
+#
+# Create a flexible entrypoint script
+RUN echo '#!/bin/bash\n\
+# If any argument is provided, start bash\n\
+if [ $# -gt 0 ]; then\n\
+    exec "$@"\n\
+else\n\
+    # Otherwise run experiments\n\
+    exec ./run_experiments.sh\n\
+fi' > /entrypoint.sh && chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+# Default is no arguments, so runs experiments
 CMD []
